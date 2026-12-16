@@ -6137,8 +6137,7 @@ function unlShow(L,done){if(!L.length){applyLocks();done&&done();return}const k=
 function lkBadge(el,k){if(!el)return;const lk=isLk(k);el.classList.toggle('lk',lk);let b=el.querySelector(':scope>.lkb');if(lk&&!b){el.insertAdjacentHTML('beforeend',`<span class="lkb">${LKI}<i class="lkn">${UNL[k]}</i></span>`)}else if(!lk&&b)b.remove()}
 function applyLocks(){lkBadge($('[data-tb=quest]'),'quest');lkBadge($('[data-tb=cards]'),'cards');lkBadge($('[data-tb=ach]'),'ach');lkBadge($('[data-tb=bee]'),'bee');lkBadge($('#goC'),'clue');$$('[data-hm=c]').forEach(e=>lkBadge(e,'clue'));
  $$('[data-open=spin]').forEach(e=>lkBadge(e,'spin'));$$('[data-open=pass],#passTB').forEach(e=>lkBadge(e,'pass'));$$('[data-open=quests]').forEach(e=>lkBadge(e,'quest'));$$('[data-open=ach]').forEach(e=>lkBadge(e,'ach'));lkBadge($('#albB'),'cards');lkBadge($('#skB'),'skill');lkBadge($('#srS'),'spin');
- let nx=$('#nxU');const nk=Object.keys(UNL).filter(isLk).sort((a,b)=>UNL[a]-UNL[b])[0];if(!nx){const pb=$('#playB');if(pb){pb.insertAdjacentHTML('beforebegin','<div id="nxU" class="nxu"></div>');nx=$('#nxU')}}
- if(nx){nx.hidden=!nk;if(nk)nx.innerHTML=`<span class="nxl">${LKI}</span>${t('nxU',{f:t('uf_'+nk),n:UNL[nk]})} <b>${FR(doneN(),UNL[nk])}</b>`}}
+ {const nx=$('#nxU');if(nx)nx.remove()}/* 16 Aralık sahip isteği: ana ekrandaki "… bölümde açılır" bildirimi kaldırıldı (bölüm yoluna yer kalsın); kilitli özellikler yine kilit rozeti + dokununca uyarı ile belli */}
 {const W=(f,k,cond)=>function(...a){if((!cond||cond(...a))&&isLk(k)){lkToast(k);return}return f.apply(this,a)};
  openSpin=W(openSpin,'spin');openPass=W(openPass,'pass');openAlbum=W(openAlbum,'cards');openAch=W(openAch,'ach');openBeeHub=W(openBeeHub,'bee');openSkills=W(openSkills,'skill');
  openQuests=W(openQuests,'quest');showMap=W(showMap,'clue',m=>m==='c');
