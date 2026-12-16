@@ -641,6 +641,7 @@ body[class] :is(.dwt.c0){background:#6b6670;border-color:#6b6670}body[class] :is
 .chtap{margin:6px 0 0;font:900 16px/1.2 var(--hf);color:#c97a2b;animation:chTp 1.2s ease-in-out infinite}
 @keyframes chTp{50%{opacity:.45}}
 .chw{display:none}.chw.on{display:block}
+#sheetC .chw h3{color:light-dark(#b07408,#f2a51f)}/* 16 Aralık: 'İçinden çıkanlar' temanın pembesini almasın, bal altını */
 @keyframes chRay{to{transform:rotate(360deg)}}
 .tierb{animation:pop .4s .9s both}
 svg .hdr{transform-box:fill-box;transform-origin:50% 0;animation:hdrS 2.6s ease-in-out infinite}svg .hdr.d2{animation-duration:3.1s;animation-delay:-1s}svg .hdr.d3{animation-delay:-.6s}svg .hdr.d4{animation-duration:2.9s;animation-delay:-1.8s}
@@ -5044,7 +5045,7 @@ function openSpin(w){SACC='#f59e0b';if(w)spinW=w;const vip=spinW==='v',V=vip?VSP
   setTimeout(()=>{const r=spinGrant(vip,k);sfx.coin();confetti();toast('🎉 '+r.lb);
    const e2=$('#spw');if(e2&&e2.isConnected){e2.classList.add('won');const g=e2.querySelector(`.sg[data-i="${k}"]`);if(g)g.classList.add('w');e2.parentElement.classList.remove('spinning');e2.parentElement.classList.add('landed');
     const pm=$('#spmsg');if(pm){pm.classList.add('spwin');pm.innerHTML=(r.ic?`<span class="mini">${r.ic}</span>`:'')+esc(r.lb)}}
-   const sp=$('#sp'),b2=$('#sp2');if(sp)sp.style.display='none';if(b2){b2.style.display='';b2.disabled=false}$$('.wtabs button').forEach(b=>b.disabled=false);dots()},T0+T+80)};
+   const sp=$('#sp'),b2=$('#sp2');if(sp){if(b2)sp.style.display='none';else{sp.style.visibility='hidden';sp.disabled=true}}/* 16 Aralık: VIP çarkında ikinci düğme yok; düğmeyi kaldırınca pencere kısalıp çark aşağı kayıyordu -> yeri korunur */if(b2){b2.style.display='';b2.disabled=false}$$('.wtabs button').forEach(b=>b.disabled=false);dots()},T0+T+80)};
  const sp=$('#sp');if(sp)sp.onclick=()=>{if(!once())return;if(vip){if(!st.vip||st.vspin===today())return;st.vspin=today()}else{if(st.spin===today())return;st.spin=today()}save();dots();go()};
  const sp2=$('#sp2');if(sp2)sp2.onclick=()=>rewardAd(()=>{openSpin('n');setTimeout(go,300)})}
 // ---------- ÇİFT BAL ----------
