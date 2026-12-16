@@ -1376,7 +1376,8 @@ const I={
  dwWin:["Tebrikler!","Solved!","أحسنت!"],dwLose:["Olmadı!","Out of tries","انتهت المحاولات"],
  dwWordWas:["Kelime: {w}","The word was {w}","الكلمة: {w}"],dwNoRw:["Günlük ödül sınırı doldu","Daily reward limit reached","بلغت حد مكافآت اليوم"],
  dwNext:["Yeni şifreye kalan","Next word in","الكلمة التالية بعد"],dwSecond:["İkinci şifre · reklam izle","Second word · watch ad","كلمة ثانية · شاهد إعلانا"],
- dwGo2:["İkinci şifreye geç","Go to second word","انتقل إلى الكلمة الثانية"],dwDone:["Bugünlük bu kadar! Yarın yeni şifre var.","That's all for today! New word tomorrow.","انتهى لليوم! كلمة جديدة غدا."],
+ dwSecondV:["VIP · İkinci şifre","VIP · Second word","VIP · الكلمة الثانية"],
+ dwGo2:["İkinci şifreye geç","Go to second word","انتقل إلى الكلمة الثانية"],dwDone:["Bugünkü şifre hakkın bitti. Yarın yeni şifreyle tekrar gel!","You've used today's word. Come back tomorrow for a new one!","انتهت محاولة اليوم. عد غدا لكلمة جديدة!"],
  dwFirst:["Önce ilk şifreyi bitir","Finish the first word first","أنهِ الكلمة الأولى أولا"],dwNewDay:["Yeni gün, yeni şifre!","New day, new word!","يوم جديد، كلمة جديدة!"],
  dwHwB:["5-6 harfli gizli kelimeyi 6 hakta bul. Harfleri yaz, onayla.","Find the hidden 5-6 letter word in 6 tries. Type your letters and confirm.","اعثر على الكلمة المخفية (5-6 حروف) في 6 محاولات. اكتب الحروف وأكّد."],
  dwHwC:["**Yeşil**: doğru harf, doğru yer. **Sarı**: harf var, yeri yanlış. **Gri**: harf yok.","**Green**: right letter, right spot. **Yellow**: letter is in the word, wrong spot. **Gray**: not in the word.","**أخضر**: حرف صحيح في مكانه. **أصفر**: الحرف موجود لكن مكانه خطأ. **رمادي**: الحرف غير موجود."],
@@ -5907,7 +5908,7 @@ const dwHMS=ms=>{const s=Math.max(0,DWE(ms/1e3));return[DWE(s/3600),DWE(s%3600/6
 function openDw(){if(!once())return;const a=dwSlots(L());dwK=Math.max(0,a.findIndex(x=>x.s===0));dwCur='';dwBusy=false;show('dw');dwUI()}
 function dwUI(){const lg=L(),a=dwSlots(lg);dwDay0=today();dwK=Math.min(dwK,a.length-1);const sl=a[dwK],w=dwWord(lg,dwK),n=[...w].length,ar=lg==='ar';
  $('#dwT').textContent=t('dwTitle');$('#dwLn').textContent=t('dwLen',{n});
- [0,1].forEach(k=>{const b=$('#dwT'+k);b.classList.toggle('on',k===dwK);b.classList.toggle('lock',k===1&&a.length<2)});
+ const two=st.vip||a.length>1;/* 16 Aralık: VIP olmayana günde tek şifre; sekmeler gizli ama yeri korunur (simetri) */[0,1].forEach(k=>{const b=$('#dwT'+k);b.classList.toggle('on',k===dwK);b.classList.toggle('lock',k===1&&a.length<2);b.style.visibility=two?'':'hidden'});
  let h='';for(let r=0;r<DWN;r++){const g=sl.g[r],cur=r===sl.g.length&&sl.s===0,L2=g?[...g]:cur?[...dwCur]:[],ev=g?dwEval(g,w):null;let x='';for(let i=0;i<n;i++){const c=L2[i]||'';x+=`<i class="dwt${ev?' c'+ev[i]:c?' fl':''}">${c}</i>`}h+=`<div class="dwr" data-r="${r}">${x}</div>`}
  $('#dwBd').innerHTML=`<div class="dwg" dir="${ar?'rtl':'ltr'}">${h}</div>`;dwFit();
  const fin=sl.s!==0;$('#dwKb').hidden=fin;$('#dwRes').hidden=!fin;
@@ -5920,10 +5921,10 @@ function dwKbBuild(sl,w){const rows=KBD[L()],K=$('#dwKb'),kk=c=>`<button class="
  $$('#dwKb .k').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();dwKey(b.dataset.k)}))}
 function dwKbFit(){const K=$('#dwKb');if(!K||K.hidden)return;const rows=KBD[L()],W=K.clientWidth,gp=3;let ku=99;rows.forEach((r,ri)=>{const c=[...r].length+(ri===2?2:0),u=[...r].length+(ri===2?3.1:0);ku=Math.min(ku,(W-(c-1)*gp)/u)});K.style.setProperty('--ku',Math.max(16,Math.min(40,DWE(ku)))+'px')}
 function dwResult(sl,w,a){const lg=L(),ar=lg==='ar',won=sl.s===1,R=$('#dwRes'),mg=sl.g.map(g=>`<div class="dwmr">${dwEval(g,w).map(v=>`<i class="c${v}"></i>`).join('')}</div>`).join('');
- const other=a[1-dwK],canSecond=a.length<2,go2=dwK===0&&a.length>1&&a[1].s===0;
- R.innerHTML=`<b class="dwrt">${won?t('dwWin'):t('dwLose')}</b><span class="dwrw">${won?(sl.r?t('dailyS',{n:EC.dwR(w)}):t('dwNoRw')):t('dwWordWas',{w})}</span><div class="dwmg" dir="${ar?'rtl':'ltr'}">${mg}</div><div class="dwcd">${t('dwNext')} <b id="dwCd" dir="ltr">${dwHMS(midLeft())}</b></div>${canSecond?`<button class="btn tl2" id="dwAct">${t('dwSecond')}${dmTag()}</button>`:go2?`<button class="btn" id="dwAct">${t('dwGo2')}</button>`:(a.every(x=>x.s!==0)?`<span class="dwrw" style="opacity:.8">${t('dwDone')}</span>`:'')}`;
+ const other=a[1-dwK],canSecond=a.length<2&&!!st.vip,go2=dwK===0&&a.length>1&&a[1].s===0;
+ R.innerHTML=`<b class="dwrt">${won?t('dwWin'):t('dwLose')}</b><span class="dwrw">${won?(sl.r?t('dailyS',{n:EC.dwR(w)}):t('dwNoRw')):t('dwWordWas',{w})}</span><div class="dwmg" dir="${ar?'rtl':'ltr'}">${mg}</div><div class="dwcd">${t('dwNext')} <b id="dwCd" dir="ltr">${dwHMS(midLeft())}</b></div>${canSecond?`<button class="btn tl2" id="dwAct">${st.vip?t('dwSecondV'):t('dwSecond')+dmTag()}</button>`:go2?`<button class="btn" id="dwAct">${t('dwGo2')}</button>`:(a.every(x=>x.s!==0)?`<span class="dwrw" style="opacity:.8">${t('dwDone')}</span>`:'')}`;
  const b=$('#dwAct');if(b)b.onclick=()=>{if(!once())return;if(canSecond)dwUnlock();else{dwK=1;dwCur='';dwUI()}}}
-function dwUnlock(){const a=dwSlots(L());if(a.length>1)return;if(a[0].s===0){toast(t('dwFirst'));return}rewardAd(()=>{const b=dwSlots(L());if(b.length<2){b.push({g:[],s:0,r:0});save()}dwK=1;dwCur='';dwBusy=false;dwUI();dots()})}
+function dwUnlock(){const a=dwSlots(L());if(a.length>1||!st.vip)return;if(a[0].s===0){toast(t('dwFirst'));return}rewardAd(()=>{const b=dwSlots(L());if(b.length<2){b.push({g:[],s:0,r:0});save()}dwK=1;dwCur='';dwBusy=false;dwUI();dots()})}
 function dwRow(){const sl=dwSlots(L())[dwK],r=$('#dwBd .dwr[data-r="'+sl.g.length+'"]');if(!r)return;const c=[...dwCur];[...r.children].forEach((e,i)=>{e.textContent=c[i]||'';e.classList.toggle('fl',!!c[i])})}
 function dwBad(m){const sl=dwSlots(L())[dwK],r=$('#dwBd .dwr[data-r="'+sl.g.length+'"]');if(r){r.classList.remove('sh');void r.offsetWidth;r.classList.add('sh')}sfx.bad&&sfx.bad();vib(30);toast(m,1300)}
 function dwKey(k){if(cur!=='dw'||dwBusy||$('#sheet').classList.contains('on'))return;const lg=L(),a=dwSlots(lg),sl=a[dwK];if(!sl||sl.s)return;const w=dwWord(lg,dwK),n=[...w].length;
@@ -5945,7 +5946,7 @@ setInterval(dwTick,1000);
 $('#dwBack').onclick=()=>goHome();
 $('#dwLn').onclick=()=>openHow('dw');
 $('#dwT0').onclick=()=>{if(dwBusy)return;dwK=0;dwCur='';dwUI()};
-$('#dwT1').onclick=()=>{if(dwBusy)return;const a=dwSlots(L());if(a.length>1){dwK=1;dwCur='';dwUI()}else dwUnlock()};
+$('#dwT1').onclick=()=>{if(dwBusy||(!st.vip&&dwSlots(L()).length<2))return;const a=dwSlots(L());if(a.length>1){dwK=1;dwCur='';dwUI()}else dwUnlock()};
 document.addEventListener('keydown',e=>{if(cur!=='dw'||$('#sheet').classList.contains('on'))return;if(e.key==='Backspace'){dwKey('DEL');return}if(e.key==='Enter'){dwKey('ENT');return}
  const ch=upper(e.key).replace(/[أإآ]/g,'ا');if([...ch].length===1&&KBD[L()].join('').includes(ch))dwKey(ch)});
 new ResizeObserver(()=>{if(cur==='dw'){dwFit();dwKbFit()}}).observe($('#dw'));
