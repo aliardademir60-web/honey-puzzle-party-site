@@ -755,6 +755,8 @@ svg .hdp{transform-box:fill-box;opacity:0;animation:hdpF 2.6s ease-in infinite}s
 .spg{opacity:.18}@media (prefers-reduced-motion:no-preference){.spg{animation:spGl 7s ease-in-out infinite}.spg.b{animation-delay:3.5s}}
 @keyframes spGl{0%,100%{opacity:.12}50%{opacity:.5}}
 #spmsg.spwin{font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;animation:spPop .6s ease-out}#spmsg .mini{width:30px;height:30px;flex:none}#spmsg{min-height:34px}
+#spmsg{height:70px;margin-block:4px;display:flex;align-items:center;justify-content:center;overflow:hidden}.spbt{display:grid}.spbt>button{grid-area:1/1;margin:0}.spbt>button[style*="display:none"],.spbt>button[style*="display: none"]{display:block!important;visibility:hidden;pointer-events:none}/* düğmeler üst üste: hangisi görünürse görünsün alan aynı yükseklikte */
+/* 16 Aralık: mesaj 1-2 satır olsa da yükseklik sabit -> çark kaymaz (iPhone yazı tipi farklı kırıyor) */
 .pig{width:150px;margin:4px auto;display:block;overflow:visible}.pig .bbdrop{animation:bbd 1.8s ease-in infinite}@keyframes bbd{0%{transform:translateY(-14px);opacity:0}25%{opacity:1}70%{transform:translateY(22px);opacity:1}80%,100%{transform:translateY(26px);opacity:0}}.pig .beyes{transform-box:fill-box;transform-origin:center;animation:bey 1.6s ease-in-out infinite}@keyframes bey{50%{transform:scale(1.12)}}.pig .bbhex{transform-origin:118px 54px;animation:bbw 2.4s ease-in-out infinite}@keyframes bbw{50%{transform:rotate(-10deg)}}
 .adbox{display:grid;place-items:center;gap:10px;padding:30px 10px;border-radius:20px;background:#1d1638;color:#fff;font-weight:900}
 .adbox b{font:800 54px/1 var(--hf)}
@@ -5031,10 +5033,10 @@ function openSpin(w){SACC='#f59e0b';if(w)spinW=w;const vip=spinW==='v',V=vip?VSP
  const free=vip?(st.vip&&st.vspin!==today()):st.spin!==today();
  const tabs=`<div class="wtabs"><button class="${vip?'':'on'}" data-w="n">${t('wheelN')}${st.spin!==today()?'<i></i>':''}</button><button class="v ${vip?'on':''}" data-w="v">${t('wheelV')}${st.vip&&st.vspin!==today()?'<i></i>':''}</button></div>`;
  let msg,btns;
- if(vip&&!st.vip){msg=t('wheelVlock');btns=`<button class="btn vipb" id="spV">${t('beVip')}</button>`}
- else if(vip){msg=free?t('wheelVfree'):t('spinTom');btns=`<button class="btn vipb" id="sp" ${free?'':'style="display:none"'}>${t('spinGo')}</button>`}
+ if(vip&&!st.vip){msg=t('wheelVlock');btns=`<button class="btn vipb" id="spV">${t('beVip')}</button><button class="btn tl2 mt" style="display:none" aria-hidden="true" tabindex="-1">${t('spinAd')}${dmTag()}</button>`}
+ else if(vip){msg=free?t('wheelVfree'):t('spinTom');btns=`<button class="btn vipb" id="sp" ${free?'':'style="display:none"'}>${t('spinGo')}</button><button class="btn tl2 mt" style="display:none" aria-hidden="true" tabindex="-1">${t('spinAd')}${dmTag()}</button>`}
  else{msg=free?t('spinFree'):t('spinTom');btns=`<button class="btn" id="sp" ${free?'':'style="display:none"'}>${t('spinGo')}</button><button class="btn tl2 mt" id="sp2" style="${free?'display:none':''}">${t('spinAd')}${dmTag()}</button>`}
- sheet(`<h3>${t("spinT")}</h3>${tabs}<p id="spmsg">${msg}</p>${(vip&&!st.vip)||free?'':rstPill('d',t('rstIn'))}<div class="spinw ${vip?'vipw':''} ${vip&&!st.vip?'lockw':''}" dir="ltr">${wheelSvg(V,vip?VSPC:SPC,vip)}</div>${btns}`);
+ sheet(`<h3>${t("spinT")}</h3>${tabs}<p id="spmsg">${msg}</p><div id="sprst" style="visibility:${(vip&&!st.vip)||free?'hidden':'visible'}">${rstPill('d',t('rstIn'))}</div><div class="spinw ${vip?'vipw':''} ${vip&&!st.vip?'lockw':''}" dir="ltr">${wheelSvg(V,vip?VSPC:SPC,vip)}</div><div class="spbt">${btns}</div>`);
  $$('.wtabs [data-w]').forEach(b=>b.onclick=()=>{sfx.tap(3);openSpin(b.dataset.w)});
  const sv=$('#spV');if(sv)sv.onclick=()=>{closeSheet();openVip()};
  const go=()=>{const el=$('#spw');if(!el)return;const box=el.parentElement,ptr=box.querySelector('.sppt svg'),k=spinRoll(vip),seg=360/n,off=(Math.random()*2-1)*seg*.3,
@@ -5046,7 +5048,7 @@ function openSpin(w){SACC='#f59e0b';if(w)spinW=w;const vip=spinW==='v',V=vip?VSP
   setTimeout(()=>{const r=spinGrant(vip,k);sfx.coin();confetti();toast('🎉 '+r.lb);
    const e2=$('#spw');if(e2&&e2.isConnected){e2.classList.add('won');const g=e2.querySelector(`.sg[data-i="${k}"]`);if(g)g.classList.add('w');e2.parentElement.classList.remove('spinning');e2.parentElement.classList.add('landed');
     const pm=$('#spmsg');if(pm){pm.classList.add('spwin');pm.innerHTML=(r.ic?`<span class="mini">${r.ic}</span>`:'')+esc(r.lb)}}
-   const sp=$('#sp'),b2=$('#sp2');if(sp){if(b2)sp.style.display='none';else{sp.style.visibility='hidden';sp.disabled=true}}/* 16 Aralık: VIP çarkında ikinci düğme yok; düğmeyi kaldırınca pencere kısalıp çark aşağı kayıyordu -> yeri korunur */if(b2){b2.style.display='';b2.disabled=false}$$('.wtabs button').forEach(b=>b.disabled=false);dots()},T0+T+80)};
+   {const q=$('#sprst');if(q&&!(vip&&!st.vip))q.style.visibility='visible'}const sp=$('#sp'),b2=$('#sp2');if(sp){if(b2)sp.style.display='none';else{sp.style.visibility='hidden';sp.disabled=true}}/* 16 Aralık: VIP çarkında ikinci düğme yok; düğmeyi kaldırınca pencere kısalıp çark aşağı kayıyordu -> yeri korunur */if(b2){b2.style.display='';b2.disabled=false}$$('.wtabs button').forEach(b=>b.disabled=false);dots()},T0+T+80)};
  const sp=$('#sp');if(sp)sp.onclick=()=>{if(!once())return;if(vip){if(!st.vip||st.vspin===today())return;st.vspin=today()}else{if(st.spin===today())return;st.spin=today()}save();dots();go()};
  const sp2=$('#sp2');if(sp2)sp2.onclick=()=>rewardAd(()=>{openSpin('n');setTimeout(go,300)})}
 // ---------- ÇİFT BAL ----------
