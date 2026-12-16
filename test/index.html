@@ -1153,7 +1153,7 @@ body.hz #map .top>.ttl,body.hz #dw .top>.ttl{color:#fff!important;text-shadow:no
 #map .top>.ttl,#dw .top>.ttl{background:var(--lvTT,transparent);box-shadow:0 0 0 6px var(--lvTT,transparent);border-radius:12px}
 body[data-m]:has(#map.on),body[data-m]:has(#dw.on){--pink:var(--lvS,var(--lvB,#d98a00));--teal:var(--lvS,var(--lvB,#d98a00))}
 /* Oyun ekranlari (cark/bulmaca): zemin seçili temanin baskin renginden (applyCos: --gmW/--gmC; koyu temada koyu ton) */
-body[data-m=w]:has(#wheel.on){--pink:var(--gmW,var(--pink))}body[data-m=c]:has(#clue.on){--teal:var(--gmC,var(--teal))}
+body[data-m=w]:has(#wheel.on){--pink:var(--gmW)}body[data-m=c]:has(#clue.on){--teal:var(--gmC)}/* 16 Aralık: var(--pink) kendine fallback = döngü; Safari değişkeni geçersiz sayıp bölüm zeminini BEYAZ yapıyordu. --gmW/--gmC applyCos'ta her zaman set ediliyor */
 .pollen i{background:radial-gradient(circle,color-mix(in srgb,var(--lvG,#fff6c2),#fff 62%),transparent 70%)}
 body.hz :is(#wheel,#clue) .cell:not(.f):not(.lk):not(.act):not(.cur){background:rgba(255,250,235,.75);box-shadow:inset 0 0 0 1.5px rgba(200,138,16,.55)}
 body.hz :is(#wheel,#clue) .top>.ttl{color:#fff!important;text-shadow:-1px -1px 0 #c88a10,1px -1px 0 #c88a10,-1px 1px 0 #c88a10,1px 1px 0 #c88a10,0 -1px 0 #c88a10,0 1px 0 #c88a10,-1px 0 0 #c88a10,1px 0 0 #c88a10}
@@ -4298,7 +4298,7 @@ function applyCos(){[60,450,900].forEach(d=>setTimeout(()=>{try{CFX.sched(docume
  ['bg','ink','paper','pink','teal','sh'].forEach(k=>th.c?r.style.setProperty('--'+k,th.c[k]):r.style.removeProperty('--'+k));
  shopVars(th,r);
  {const w=thPal(th);[['lvA','A'],['lvB','B'],['lvD','D'],['lvG','G'],['lvS','S'],['lvPA','PA'],['lvPB','PB'],['cV1','V1'],['cV2','V2'],['cP1','P1'],['cP2','P2'],['cU1','U1'],['cU2','U2']].forEach(([k,v])=>r.style.setProperty('--'+k,w[v]!=null?w[v]:null));['lcA','lcB','lcD','lcG'].forEach(k=>r.style.removeProperty('--'+k))}
- {const w=thPal(th),bg=lvRgb((th.c&&th.c.bg)||th.sw[0]),lu=(.299*bg[0]+.587*bg[1]+.114*bg[2])/255,dk=lu<.4,hz=!!PALO[th.id],W=hz?w.S:dk?`color-mix(in srgb,${w.B} 58%,#000)`:w.B,C=hz?w.B:dk?`color-mix(in srgb,${w.B} 46%,#000)`:`color-mix(in srgb,${w.B} 86%,#000)`;r.style.setProperty('--gmW',W);r.style.setProperty('--gmC',C)}
+ {const w=thPal(th),bg=lvRgb((th.c&&th.c.bg)||th.sw[0]),lu=(.299*bg[0]+.587*bg[1]+.114*bg[2])/255,dk=lu<.4,hz=!!PALO[th.id],W=hz?(w.S||w.B):dk?`color-mix(in srgb,${w.B} 58%,#000)`:w.B,C=hz?w.B:dk?`color-mix(in srgb,${w.B} 46%,#000)`:`color-mix(in srgb,${w.B} 86%,#000)`;r.style.setProperty('--gmW',W);r.style.setProperty('--gmC',C)}
  document.body.className='ts-'+st.ts+(th.g?' gt':'')+(PALO[th.id]?' hz':'');th.g?r.style.setProperty('--bgimg',th.g):r.style.removeProperty('--bgimg');const ln=find('l',st.ln)||LINES[0],wl=$('#wl');
  wl.setAttribute('stroke',ln.g?`url(#${ln.g})`:ln.c);wl.setAttribute('stroke-width',ln.w||3.2);ln.dash?wl.setAttribute('stroke-dasharray',ln.dash):wl.removeAttribute('stroke-dasharray');ln.glow?wl.setAttribute('filter','url(#glow)'):wl.removeAttribute('filter');
  $$('.mas,.hmas').forEach(e=>e.innerHTML=bee(st.acs,st.sk));rotBee()}
